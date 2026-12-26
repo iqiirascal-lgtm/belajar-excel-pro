@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="55%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="20" y1="46" x2="52" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#bg)"/>
+  <rect x="13" y="15" width="38" height="34" rx="6" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.45)" stroke-width="1.8"/>
+  <line x1="13" y1="26" x2="51" y2="26" stroke="rgba(255,255,255,0.4)" stroke-width="1.6"/>
+  <line x1="13" y1="37" x2="51" y2="37" stroke="rgba(255,255,255,0.4)" stroke-width="1.6"/>
+  <line x1="28" y1="15" x2="28" y2="49" stroke="rgba(255,255,255,0.4)" stroke-width="1.6"/>
+  <path d="M19 42L29 31L36 35L47 21" stroke="url(#spark)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39 21H47V29" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="15" r="7" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2"/>
+  <text x="48" y="17.8" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7.5" font-weight="800" fill="#FFFFFF">fx</text>
+</svg>
