@@ -1548,9 +1548,52 @@
     }
   });
 
+  function ensurePngIcons() {
+    if (location.protocol !== 'https:' && location.protocol !== 'http:') return;
+    var testImg = new Image();
+    testImg.onerror = function () {
+      var svgMarkup = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#0D9488"/>' +
+        '</linearGradient></defs>' +
+        '<rect width="512" height="512" fill="url(#g)"/>' +
+        '<rect x="96" y="112" width="320" height="288" rx="44" fill="rgba(255,255,255,0.18)" stroke="#ffffff" stroke-width="14"/>' +
+        '<line x1="96" y1="208" x2="416" y2="208" stroke="rgba(255,255,255,0.65)" stroke-width="10"/>' +
+        '<line x1="96" y1="304" x2="416" y2="304" stroke="rgba(255,255,255,0.65)" stroke-width="10"/>' +
+        '<line x1="256" y1="112" x2="256" y2="400" stroke="rgba(255,255,255,0.65)" stroke-width="10"/>' +
+        '<path d="M144 344 L224 256 L288 288 L384 168" fill="none" stroke="#FDE047" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M320 168 H384 V232" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="392" cy="116" r="56" fill="#F59E0B" stroke="#FFFFFF" stroke-width="14"/>' +
+        '<text x="392" y="136" text-anchor="middle" font-family="sans-serif" font-size="60" font-weight="800" font-style="italic" fill="#FFFFFF">fx</text>' +
+        '</svg>';
+      var svgImg = new Image();
+      svgImg.onload = function () {
+        try {
+          var c = document.createElement('canvas');
+          c.width = 192;
+          c.height = 192;
+          var ctx = c.getContext('2d');
+          ctx.drawImage(svgImg, 0, 0, 192, 192);
+          var pngUrl = c.toDataURL('image/png');
+          var appleLink = document.querySelector('link[rel="apple-touch-icon"]');
+          if (appleLink) appleLink.href = pngUrl;
+          var icon192 = document.querySelector('link[rel="icon"][sizes="192x192"]');
+          if (icon192) icon192.href = pngUrl;
+        } catch (err) {}
+      };
+      svgImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
+    };
+    testImg.src = 'icons/icon-192.png';
+  }
+
   // Initialize App
   applyTheme();
   applyWidthMode();
   setActiveNav(state.activeTab);
   render();
+  ensurePngIcons();
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
 })();

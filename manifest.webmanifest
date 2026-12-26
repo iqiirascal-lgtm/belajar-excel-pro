@@ -1,0 +1,32 @@
+{
+  "name": "ExcelKu Academy PRO",
+  "short_name": "ExcelKu",
+  "description": "Belajar Microsoft Excel dan menu Ribbon lengkap dari 0 sampai siap kerja di perusahaan.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#059669",
+  "theme_color": "#059669",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
